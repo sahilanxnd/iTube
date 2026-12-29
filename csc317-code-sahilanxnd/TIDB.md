@@ -37,7 +37,7 @@ cp .env.example .env
 Edit `.env` with your TiDB values:
 
 ```env
-DB_HOST=gateway01.us-west-2.prod.aws.tidbcloud.com
+DB_HOST=gateway01.<your-region>.prod.aws.tidbcloud.com
 DB_PORT=4000
 DB_USER=xxxxxxxx.root
 DB_PASSWORD=your_password
