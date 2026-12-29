@@ -11,24 +11,26 @@
     {{/if}}
 
     {{#if messages.error}}
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
       {{#each messages.error}}<p>{{this}}</p>{{/each}}
     </div>
     {{/if}}
 
     <form action="/posts/postvideo" method="POST" enctype="multipart/form-data">
       <label for="title">Title</label>
-      <input type="text" name="title" id="title" required placeholder="Give your video a title">
+      <input type="text" name="title" id="title" required maxlength="120" placeholder="Give your video a title">
 
       <label for="description">Description</label>
-      <input type="text" name="description" id="description" required placeholder="What's this video about?">
+      <textarea name="description" id="description" rows="4" required maxlength="2000"
+                placeholder="What's this video about?"></textarea>
 
       <label for="video">Choose Video File</label>
       <input type="file" name="video" id="video" accept="video/*" required>
+      <p class="field-hint">MP4, WebM or MOV, up to 100 MB.</p>
 
       <label>
         <input type="checkbox" required>
-        I agree to the <a href="https://accept.com" target="_blank">upload policy</a>
+        I agree to the <a href="/about#terms">upload policy</a>
       </label>
 
       <div class="form-buttons">

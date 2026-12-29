@@ -1,27 +1,33 @@
 <header>
-  <h1>
-    {{title}}
-  </h1>
+  <h1><a href="/">iTube</a></h1>
 </header>
 
 <nav>
   <ul>
-    <li><a href="/">Home</a></li>
+    <li><a href="/"{{#if navHome}} class="is-current"{{/if}}>Home</a></li>
 
     {{#if user}}
-    <li><a href="/users/profile">Profile</a></li>
-    <li><a href="/users/logout">Logout</a></li>
-    {{else}}
-    <li><a href="/users/login">Login</a></li>
-    <li><a href="/users/registration">Register</a></li>
+    <li><a href="/users/profile"{{#if navProfile}} class="is-current"{{/if}}>Profile</a></li>
+    <li><a href="/posts/postvideo"{{#if navPost}} class="is-current"{{/if}}>Post</a></li>
     {{/if}}
 
-    <li><a href="/posts/postvideo">Post</a></li>
-    <li><a href="/viewpost">View Post</a></li>
+    <li><a href="/about"{{#if navAbout}} class="is-current"{{/if}}>About</a></li>
+
+    {{#unless user}}
+    <li><a href="/users/login"{{#if navLogin}} class="is-current"{{/if}}>Login</a></li>
+    <li><a href="/users/registration"{{#if navRegister}} class="is-current"{{/if}}>Register</a></li>
+    {{/unless}}
   </ul>
 
-  <form action="/posts/search" method="GET" class="nav-search-form">
-    <input type="text" name="query" placeholder="Search videos..." required />
+  <form action="/posts/search" method="GET" class="nav-search-form" role="search">
+    <label class="visually-hidden" for="nav-query">Search videos</label>
+    <input id="nav-query" type="search" name="query" value="{{searchTerm}}" placeholder="Search videos..." required />
     <button type="submit">Search</button>
   </form>
+
+  {{#if user}}
+  <form action="/users/logout" method="POST" class="nav-logout">
+    <button type="submit">Logout</button>
+  </form>
+  {{/if}}
 </nav>

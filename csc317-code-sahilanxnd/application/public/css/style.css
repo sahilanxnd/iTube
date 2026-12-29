@@ -35,7 +35,7 @@ a { color: inherit; text-decoration: none; }
 
 header {
   background: linear-gradient(135deg, #1a0a3d 0%, #0d1a3a 50%, #1a0a3d 100%);
-  padding: 28px 40px;
+  padding: 13px 40px;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -52,7 +52,7 @@ header::before {
 
 header h1 {
   font-family: var(--font-head);
-  font-size: 2rem;
+  font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   background: linear-gradient(135deg, #fff 30%, var(--accent) 70%, var(--accent2) 100%);
@@ -87,7 +87,7 @@ nav ul {
 
 nav a {
   display: block;
-  padding: 16px 18px;
+  padding: 13px 16px;
   font-family: var(--font-head);
   font-weight: 600;
   font-size: 0.88rem;
@@ -100,7 +100,7 @@ nav a {
 nav a::after {
   content: '';
   position: absolute;
-  bottom: 0; left: 18px; right: 18px;
+  bottom: 0; left: 16px; right: 16px;
   height: 2px;
   background: linear-gradient(90deg, var(--accent), var(--accent2));
   border-radius: 2px;
@@ -118,7 +118,8 @@ nav a:hover::after { transform: scaleX(1); }
   padding: 10px 0;
 }
 
-.nav-search-form input[type="text"] {
+.nav-search-form input[type="text"],
+.nav-search-form input[type="search"] {
   padding: 8px 14px;
   border-radius: 50px;
   border: 1px solid var(--border);
@@ -131,7 +132,8 @@ nav a:hover::after { transform: scaleX(1); }
   outline: none;
 }
 
-.nav-search-form input[type="text"]:focus {
+.nav-search-form input[type="text"]:focus,
+.nav-search-form input[type="search"]:focus {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px var(--accent-glow);
 }
@@ -724,4 +726,409 @@ footer a:hover { opacity: 0.75; }
   .profile-card { flex-direction: column; text-align: center; padding: 24px; }
   .post-title { font-size: 1.4rem; }
   .welcome-banner h2 { font-size: 1.6rem; }
+}
+
+/* ============================================================
+   Added while finishing the site
+   ============================================================ */
+
+/* the masthead wordmark links home */
+header h1 a { color: inherit; }
+
+/* which nav item you're on */
+nav a.is-current { color: var(--text); }
+nav a.is-current::after { transform: scaleX(1); }
+
+/* Logout is a POST form now, so it has to look like the other nav items */
+.nav-logout { display: flex; align-items: center; }
+.nav-logout button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+.nav-logout button:hover { color: var(--text); }
+
+/* for labels that should be read out but not shown */
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* footer */
+#footer { flex-wrap: wrap; gap: 12px; }
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-links a { color: var(--text-muted); font-size: 0.85rem; transition: color 0.2s ease; }
+.footer-links a:hover { color: var(--text); }
+
+/* error pages */
+.error-page { text-align: center; padding: 70px 20px; max-width: 460px; margin: 0 auto; }
+.error-code {
+  font-family: var(--font-head);
+  font-size: 4rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--surface2);
+  margin-bottom: 10px;
+}
+.error-page h2 { font-family: var(--font-head); font-size: 1.3rem; margin-bottom: 10px; }
+.error-page p { color: var(--text-muted); margin-bottom: 22px; }
+.error-stack {
+  margin-top: 30px;
+  text-align: left;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+}
+
+.btn-primary {
+  display: inline-block;
+  padding: 11px 22px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #fff;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: opacity 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; }
+
+/* search results */
+.search-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+.search-head h2 { font-family: var(--font-head); font-size: 1.3rem; }
+.result-count { color: var(--text-muted); font-size: 0.88rem; }
+
+/* form hints */
+.field-hint { color: var(--text-muted); font-size: 0.82rem; margin-top: -8px; margin-bottom: 14px; }
+
+/* about page */
+.about-page { max-width: 760px; margin: 0 auto; }
+.about-page h2 { font-family: var(--font-head); font-size: 1.8rem; letter-spacing: -0.02em; margin-bottom: 12px; }
+.about-page h3 { font-family: var(--font-head); font-size: 1.1rem; margin: 32px 0 12px; }
+.about-page p { color: #c9cad1; margin-bottom: 14px; max-width: 70ch; }
+.about-lede { color: var(--text-muted) !important; font-size: 1.02rem; margin-bottom: 30px !important; }
+.about-page code {
+  background: var(--surface2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.86em;
+}
+.about-diagram {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  overflow-x: auto;
+  margin-bottom: 14px;
+}
+.about-stack { list-style: none; display: grid; gap: 8px; margin-bottom: 14px; }
+.about-stack li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 14px;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.about-stack b { color: var(--text); font-weight: 600; }
+.about-note { border-left: 2px solid var(--border); padding-left: 16px; margin-bottom: 18px; }
+.about-note b { display: block; margin-bottom: 4px; }
+.about-note p { font-size: 0.9rem; color: var(--text-muted); margin: 0; }
+
+/* the nav wrapped badly on phones */
+@media (max-width: 640px) {
+  header { padding: 11px 16px; }
+  header h1 { font-size: 1.25rem; }
+  nav { padding: 0 16px; gap: 8px; }
+  nav a, .nav-logout button { padding: 11px 10px; font-size: 0.82rem; }
+  nav a::after { left: 10px; right: 10px; }
+  .nav-search-form { width: 100%; padding-bottom: 12px; }
+  .nav-search-form input[type="text"],
+  .nav-search-form input[type="search"] { width: 100%; flex: 1; }
+  main { padding: 24px 16px; }
+}
+
+/* keyboard focus was invisible everywhere */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.nav-search-form input:focus-visible { outline-offset: 0; }
+
+/* shown when a post has no thumbnail at all */
+.video-card-thumb-placeholder {
+  aspect-ratio: 16 / 9;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--surface2), var(--surface));
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 1.4rem;
+}
+.video-card-thumb-placeholder::after { content: "No preview"; font-size: 0.78rem; }
+
+/* the profile email line lost its icon */
+.profile-email { color: var(--text-muted); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
+
+/* ------------------------------------------------------------
+   Nav row: links left, search in the middle, logout hard right.
+   The search button used to drop onto its own line because the
+   row ran out of space; input and button are one pill now.
+   ------------------------------------------------------------ */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+nav ul { flex: 0 0 auto; }
+
+.nav-search-form {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  flex: 1 1 240px;
+  max-width: 400px;
+  margin: 0 auto;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.nav-search-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+.nav-search-form input[type="text"],
+.nav-search-form input[type="search"] {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+  padding: 9px 8px 9px 16px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+}
+.nav-search-form input[type="text"]:focus,
+.nav-search-form input[type="search"]:focus {
+  border: none;
+  box-shadow: none;
+  outline: none;
+}
+.nav-search-form input::-webkit-search-cancel-button { filter: invert(0.6); }
+.nav-search-form button {
+  flex: 0 0 auto;
+  border-radius: 0;
+  padding: 9px 20px;
+}
+
+.nav-logout { margin-left: auto; flex: 0 0 auto; }
+
+@media (max-width: 860px) {
+  .nav-search-form { order: 3; flex-basis: 100%; max-width: none; margin: 0 0 12px; }
+  .nav-logout { margin-left: auto; }
+}
+
+.about-list { margin: 0 0 14px 20px; color: var(--text-muted); }
+.about-list li { margin-bottom: 7px; font-size: 0.92rem; }
+
+/* ------------------------------------------------------------
+   Featured post at the top of the home page
+   ------------------------------------------------------------ */
+.featured {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 44px;
+}
+.featured-thumb {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--surface);
+  position: relative;
+}
+.featured-thumb img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.featured-tag {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-glow);
+  padding: 4px 10px;
+  border-radius: 50px;
+  margin-bottom: 14px;
+}
+.featured-body h3 {
+  font-family: var(--font-head);
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  margin-bottom: 10px;
+}
+.featured-body h3 a:hover { color: var(--accent); }
+.featured-desc {
+  color: var(--text-muted);
+  font-size: 0.94rem;
+  margin-bottom: 14px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.featured-meta { color: var(--text-muted); font-size: 0.86rem; margin-bottom: 20px; }
+
+@media (max-width: 860px) {
+  .featured { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .featured-body h3 { font-size: 1.25rem; }
+}
+
+/* pick which video leads the home page */
+.btn-feature {
+  padding: 6px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text-muted);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+.btn-feature:hover { color: var(--text); border-color: var(--accent); }
+.btn-feature.is-on {
+  background: var(--accent-glow);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.about-diagram-wrap {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin: 18px 0 8px;
+  overflow-x: auto;
+}
+.about-diagram-wrap svg { width: 100%; min-width: 520px; height: auto; display: block; }
+
+/* ------------------------------------------------------------
+   Nav order: search left, links centred, logout right.
+   Done with flex `order` so the HTML keeps a sensible reading
+   order for screen readers and keyboard tabbing.
+   ------------------------------------------------------------ */
+.nav-search-form {
+  order: 1;
+  flex: 0 1 290px;
+  max-width: 320px;
+  margin: 0;
+}
+nav ul {
+  order: 2;
+  flex: 1 1 auto;
+  justify-content: center;
+}
+.nav-logout {
+  order: 3;
+  flex: 0 0 auto;
+  margin-left: 0;
+}
+
+@media (max-width: 860px) {
+  /* links and logout share the top line, search drops underneath */
+  .nav-search-form {
+    order: 4;
+    flex: 1 1 100%;
+    max-width: none;
+    margin: 0 0 12px;
+  }
+  nav ul { flex: 1 1 auto; justify-content: flex-start; }
+}
+
+/*
+ * The shared `form` rule above sets flex-direction: column for the login and
+ * upload forms. The nav search has to stay on one line, so it opts out.
+ */
+.nav-search-form { flex-direction: row; }
+
+/* ------------------------------------------------------------
+   True centring for the nav links.
+   Flexbox centres them in whatever space is left over, which is
+   off-centre because the search box is wider than Logout. A
+   three-column grid with equal outer tracks fixes that: the
+   middle column lands on the real centre whatever the sides do.
+   ------------------------------------------------------------ */
+@media (min-width: 861px) {
+  nav {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 14px;
+  }
+  .nav-search-form {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    flex: 0 0 auto;
+    width: 290px;
+  }
+  nav ul {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+    flex: 0 0 auto;
+  }
+  .nav-logout {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+  }
 }

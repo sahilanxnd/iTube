@@ -5,7 +5,7 @@
     </header>
 
     {{#if messages.error}}
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
       {{#each messages.error}}<p>{{this}}</p>{{/each}}
     </div>
     {{/if}}
@@ -18,10 +18,12 @@
 
     <form action="/users/login" method="POST">
       <label for="username">Username</label>
-      <input type="text" name="username" id="username" required placeholder="Enter your username">
+      <input type="text" name="username" id="username" required autocomplete="username" autofocus
+             placeholder="Enter your username">
 
       <label for="password">Password</label>
-      <input type="password" name="password" id="password" required placeholder="Enter your password">
+      <input type="password" name="password" id="password" required autocomplete="current-password"
+             placeholder="Enter your password">
 
       <div class="form-buttons">
         <button type="submit" class="btn-submit">Login</button>

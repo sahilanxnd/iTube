@@ -6,46 +6,75 @@
   {{/if}}
 
   {{#if messages.error}}
-  <div class="alert alert-danger">
+  <div class="alert alert-danger" role="alert">
     {{#each messages.error}}<p>{{this}}</p>{{/each}}
   </div>
   {{/if}}
 
   <div class="welcome-banner">
     {{#if user}}
-    <h2>Welcome back, {{user.username}} 👋</h2>
+    <h2>Welcome back, {{user.username}}</h2>
     <p>Here's what's been posted lately.</p>
     {{else}}
     <h2>Discover Videos</h2>
-    <p><a href="/users/login" style="color:var(--accent);text-decoration:underline;">Log in</a> or <a href="/users/registration" style="color:var(--accent2);text-decoration:underline;">register</a> to post your own.</p>
+    <p><a href="/users/login">Log in</a> or <a href="/users/registration">register</a> to post your own.</p>
     {{/if}}
   </div>
 
-  <p class="section-heading">Latest Posts</p>
+  {{#if featured}}
+  <section class="featured" aria-labelledby="featured-title">
+    <a class="featured-thumb" href="/posts/{{featured.post_id}}" tabindex="-1" aria-hidden="true">
+      {{#if featured.thumbnail}}
+      <img src="{{mediaSrc featured.thumbnail}}" alt="">
+      {{else}}
+      <div class="video-card-thumb-placeholder"></div>
+      {{/if}}
+    </a>
+    <div class="featured-body">
+      <span class="featured-tag">{{featuredLabel}}</span>
+      <h3 id="featured-title"><a href="/posts/{{featured.post_id}}">{{featured.title}}</a></h3>
+      {{#if featured.description}}<p class="featured-desc">{{featured.description}}</p>{{/if}}
+      <p class="featured-meta">
+        {{featured.username}}
+        &middot; <time datetime="{{isoDate featured.created_at}}" title="{{longDate featured.created_at}}">{{timeAgo featured.created_at}}</time>
+        {{#if featured.like_count}} &middot; {{featured.like_count}} {{plural featured.like_count "like" "likes"}}{{/if}}
+      </p>
+      <a class="btn-primary" href="/posts/{{featured.post_id}}">Watch</a>
+    </div>
+  </section>
+  {{/if}}
 
   {{#if posts.length}}
+  <p class="section-heading">More videos</p>
+
   <div class="video-grid">
     {{#each posts}}
     <div class="video-card">
       <a href="/posts/{{post_id}}">
         {{#if thumbnail}}
-        <img src="{{mediaSrc thumbnail}}" alt="{{title}}" class="video-card-thumb">
+        <img src="{{mediaSrc thumbnail}}" alt="" class="video-card-thumb" loading="lazy">
         {{else}}
-        <div class="video-card-thumb-placeholder">▶</div>
+        <div class="video-card-thumb-placeholder"></div>
         {{/if}}
         <div class="video-card-body">
           <p class="video-card-title">{{title}}</p>
-          <p class="video-card-meta">by {{username}}</p>
+          {{#if username}}<p class="video-card-meta">{{username}}</p>{{/if}}
+          {{#if created_at}}
+          <p class="video-card-meta">
+            <time datetime="{{isoDate created_at}}" title="{{longDate created_at}}">{{timeAgo created_at}}</time>
+          </p>
+          {{/if}}
         </div>
       </a>
     </div>
     {{/each}}
   </div>
-  {{else}}
-  <div class="empty-state">
-    <span class="empty-icon">🎬</span>
-    <p>No videos yet. Be the first to post!</p>
-    <a href="/posts/postvideo">Upload a Video</a>
-  </div>
   {{/if}}
+
+  {{#unless hasPosts}}
+  <div class="empty-state">
+    <p>No videos have been posted yet.</p>
+    <a href="/posts/postvideo">Upload the first one</a>
+  </div>
+  {{/unless}}
 </main>

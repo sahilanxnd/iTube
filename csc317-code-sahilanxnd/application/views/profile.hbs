@@ -8,7 +8,7 @@
     {{/if}}
 
     {{#if messages.error}}
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
       {{#each messages.error}}<p>{{this}}</p>{{/each}}
     </div>
     {{/if}}
@@ -17,7 +17,7 @@
       <div class="profile-avatar">{{user.username.[0]}}</div>
       <div class="profile-info">
         <h2>{{user.username}}</h2>
-        <p>📧 {{user.email}}</p>
+        <p class="profile-email">{{user.email}}</p>
       </div>
     </div>
 
@@ -30,6 +30,11 @@
         <p class="profile-post-title">{{this.title}}</p>
         <div class="profile-post-actions">
           <a href="/posts/{{this.post_id}}" class="btn-view">View</a>
+          <form action="/posts/{{this.post_id}}/feature" method="POST" style="margin:0;">
+            <button type="submit" class="btn-feature{{#if this.featured}} is-on{{/if}}">
+              {{#if this.featured}}Featured{{else}}Feature{{/if}}
+            </button>
+          </form>
           <form action="/posts/{{this.post_id}}/delete" method="POST" style="margin:0;">
             <button type="submit" class="btn-delete" onclick="return confirm('Delete this post?')">Delete</button>
           </form>
@@ -39,12 +44,11 @@
     </div>
     {{else}}
     <div class="empty-state">
-      <span class="empty-icon">📭</span>
       <p>You haven't posted anything yet.</p>
       <a href="/posts/postvideo">Upload your first video</a>
     </div>
     {{/if}}
 
-    <a href="/" class="back-link">← Back to Home</a>
+    <a href="/" class="back-link">Back to the home page</a>
   </div>
 </main>

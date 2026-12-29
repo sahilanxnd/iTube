@@ -34,6 +34,7 @@ router.get('/postvideo', (req, res) => {
 
   res.render('postvideo', {
     title: 'Upload Video',
+    navPost: true,
     messages: req.flash()
   });
 });
@@ -82,7 +83,11 @@ router.get('/search', async (req, res, next) => {
 
   try {
     const [results] = await db.query(
-      `SELECT post_id, title, thumbnail FROM post WHERE title LIKE ? OR description LIKE ? ORDER BY created_at DESC`,
+      `SELECT p.post_id, p.title, p.thumbnail, p.created_at, u.username
+       FROM post p
+       JOIN user u ON u.user_id = p.user_id
+       WHERE p.title LIKE ? OR p.description LIKE ?
+       ORDER BY p.created_at DESC`,
       [`%${searchTerm}%`, `%${searchTerm}%`]
     );
 
@@ -99,7 +104,11 @@ router.get('/search', async (req, res, next) => {
 
 
 router.get('/:id', async (req, res, next) => {
-  const postId = req.params.id;
+  // Without this, MySQL coerces "1x" to 1 and /posts/1x serves post 1.
+  if (!/^\d+$/.test(req.params.id)) {
+    return next();
+  }
+  const postId = Number(req.params.id);
 
   try {
     const [[post]] = await db.query(
@@ -251,6 +260,54 @@ router.post('/:postId/comment', async (req, res) => {
     console.error("Comment error:", err.message);
     req.flash("error", "Error adding comment.");
     return res.redirect(`/posts/${postId}`);
+  }
+});
+
+
+/*
+ * Pick which post leads the home page. Only one can be featured at a time,
+ * and you can only feature your own.
+ *
+ * Needs: ALTER TABLE post ADD COLUMN featured TINYINT(1) NOT NULL DEFAULT 0;
+ */
+router.post('/:postId/feature', async (req, res) => {
+  if (!req.session.user) {
+    req.flash("error", "You must be logged in to do that.");
+    return res.redirect("/users/login");
+  }
+
+  const userId = req.session.user.id;
+  const postId = req.params.postId;
+
+  try {
+    const [[owned]] = await db.query(
+      `SELECT post_id, featured FROM post WHERE post_id = ? AND user_id = ?`,
+      [postId, userId]
+    );
+
+    if (!owned) {
+      req.flash("error", "You can only feature your own posts.");
+      return res.redirect("/users/profile");
+    }
+
+    if (Number(owned.featured) === 1) {
+      await db.query(`UPDATE post SET featured = 0 WHERE post_id = ?`, [postId]);
+      req.flash("success", "Removed from the top of the home page.");
+    } else {
+      await db.query(`UPDATE post SET featured = 0 WHERE featured = 1`);
+      await db.query(`UPDATE post SET featured = 1 WHERE post_id = ?`, [postId]);
+      req.flash("success", "That video now leads the home page.");
+    }
+
+    return res.redirect("/users/profile");
+  } catch (err) {
+    console.error("Feature error:", err.message);
+    if (/featured/i.test(err.message)) {
+      req.flash("error", "The featured column is missing. Run: ALTER TABLE post ADD COLUMN featured TINYINT(1) NOT NULL DEFAULT 0;");
+    } else {
+      req.flash("error", "Could not change the featured video.");
+    }
+    return res.redirect("/users/profile");
   }
 });
 

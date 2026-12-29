@@ -9,7 +9,7 @@
   ],
   "functions": {
     "api/index.js": {
-      "includeFiles": "csc317-code-sahilanxnd/application/{views,public}/**",
+      "includeFiles": "csc317-code-sahilanxnd/application/{views,public,node_modules/ffmpeg-static}/**",
       "maxDuration": 60
     }
   }

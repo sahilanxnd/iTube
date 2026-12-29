@@ -3,6 +3,8 @@ const fs = require("fs");
 const {
   isProductionServerless,
   thumbnailPublicPrefix,
+  thumbnailDir,
+  videoPublicPrefix,
 } = require("./paths");
 
 const PLACEHOLDER_THUMB = `${thumbnailPublicPrefix}/placeholder-thumbnail.png`;
@@ -13,7 +15,12 @@ async function persistVideo(file) {
   }
 
   if (!isProductionServerless) {
-    return file.filename;
+    /*
+     * multer wrote this into public/videos, so the stored path has to include
+     * that folder. Returning the bare filename produced /public/<name>, which
+     * 404s — every locally uploaded video was unplayable.
+     */
+    return `${videoPublicPrefix}/${file.filename}`;
   }
 
   if (!file.buffer) {
@@ -48,8 +55,13 @@ async function persistThumbnail(thumbnailPath) {
     return PLACEHOLDER_THUMB;
   }
 
-  const absolutePath = path.join(__dirname, "..", "public", thumbnailPath);
+  /*
+   * Serverless writes thumbnails to thumbnailDir (/tmp), not into public/.
+   * Looking in public/ meant this always fell through to the placeholder.
+   */
+  const absolutePath = path.join(thumbnailDir, path.basename(thumbnailPath));
   if (!fs.existsSync(absolutePath)) {
+    console.error("Thumbnail missing at", absolutePath);
     return PLACEHOLDER_THUMB;
   }
 
@@ -60,10 +72,13 @@ async function persistThumbnail(thumbnailPath) {
   const { put } = require("@vercel/blob");
   const buffer = fs.readFileSync(absolutePath);
   const key = `thumbnails/${path.basename(thumbnailPath)}`;
+  const contentType = path.extname(thumbnailPath).toLowerCase() === ".png"
+    ? "image/png"
+    : "image/jpeg";
 
   const blob = await put(key, buffer, {
     access: "public",
-    contentType: "image/png",
+    contentType,
     token: process.env.BLOB_READ_WRITE_TOKEN,
   });
 

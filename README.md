@@ -1,40 +1,41 @@
-# Computer Science Projects
+# iTube
 
-Welcome to my project showcase repository.  
-This repository contains projects I built while studying Computer Science at San Francisco State University.
+A video sharing site — make an account, upload a clip, and watch, like and comment on what other people have posted. Built with Node, Express and Handlebars, deployed on Vercel.
 
-## About Me
+**Live:** https://computer-science-projects-two.vercel.app
 
-- Name: Sahil Anand
-- Major: Computer Science
-- University: San Francisco State University
-- Graduation: SP 2027
+![The iTube home page](docs/home.png)
 
+## What it does
 
-# Projects
+- Accounts with registration, login and sessions
+- A profile page listing your own uploads, with delete
+- Video upload, stored off the server so files survive a redeploy
+- Thumbnails generated automatically from one second into each video
+- A feed with a featured video you choose, and search over titles and descriptions
+- Likes and comments
 
-## 1. Video Sharing App
-A full-stack web application inspired by YouTube where users can upload and interact with videos.
+![Watching a video](docs/watch.png)
 
-### Features
-- User registration and login
-- Video uploads
-- Like/unlike functionality
-- Comment system
-- User profile page
-- Search functionality
+## How it fits together
 
-### Technologies Used
-- Node.js
-- Express.js
-- MySQL
-- Handlebars
-- HTML/CSS/JavaScript
+```
+browser  →  express app  →  TiDB Cloud     accounts, posts, comments, likes, sessions
+            routes,      →  Vercel Blob    video files and thumbnails
+            templates
+```
 
-### Project Folder
-`csc317-code-sahilanxnd`
+Pages are rendered on the server and sent as plain HTML — no React. The whole site is a list of videos, a player and a comment thread, so a frontend framework would have been more to build and more to maintain than it was worth. It also means the pages still work with JavaScript off.
 
+## Stack
 
-# Contact
-
-GitHub: https://github.com/sahilanxnd
+| | |
+|---|---|
+| Server | Node, Express |
+| Views | Handlebars |
+| Database | TiDB Cloud — MySQL-compatible, via `mysql2` over TLS |
+| Sessions | `express-mysql-session`, stored in the database |
+| File storage | Vercel Blob |
+| Thumbnails | `ffmpeg-static` |
+| Passwords | bcrypt |
+| Hosting | Vercel, deployed from `main` |

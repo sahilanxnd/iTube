@@ -1,5 +1,8 @@
 <main>
-  <h2>Search results for "{{searchTerm}}"</h2>
+  <div class="search-head">
+    <h2>Results for &ldquo;{{searchTerm}}&rdquo;</h2>
+    {{#if posts.length}}<span class="result-count">{{posts.length}} {{plural posts.length "video" "videos"}}</span>{{/if}}
+  </div>
 
   {{#if messages.error}}
   <div class="alert alert-danger">
@@ -8,17 +11,32 @@
   {{/if}}
 
   {{#if posts.length}}
-  <div class="container">
+  <div class="video-grid">
     {{#each posts}}
-    <div class="product-card">
+    <div class="video-card">
       <a href="/posts/{{post_id}}">
-        <img src="{{mediaSrc thumbnail}}" alt="{{title}}" class="product-img" />
-        <p class="product-title">{{title}}</p>
+        {{#if thumbnail}}
+        <img src="{{mediaSrc thumbnail}}" alt="" class="video-card-thumb" loading="lazy">
+        {{else}}
+        <div class="video-card-thumb-placeholder"></div>
+        {{/if}}
+        <div class="video-card-body">
+          <p class="video-card-title">{{title}}</p>
+          {{#if username}}<p class="video-card-meta">{{username}}</p>{{/if}}
+          {{#if created_at}}
+          <p class="video-card-meta">
+            <time datetime="{{isoDate created_at}}" title="{{longDate created_at}}">{{timeAgo created_at}}</time>
+          </p>
+          {{/if}}
+        </div>
       </a>
     </div>
     {{/each}}
   </div>
   {{else}}
-  <p>No posts matched your search.</p>
+  <div class="empty-state">
+    <p>Nothing matched &ldquo;{{searchTerm}}&rdquo;.</p>
+    <a href="/">Browse all videos</a>
+  </div>
   {{/if}}
 </main>

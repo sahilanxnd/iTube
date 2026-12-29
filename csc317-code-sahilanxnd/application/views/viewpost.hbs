@@ -6,13 +6,13 @@
     <div class="post-header">
       <h1 class="post-title">{{post.title}}</h1>
       <div class="post-meta">
-        <span>👤 {{post.username}}</span>
-        <span>🕐 {{post.created_at}}</span>
+        <span>{{post.username}}</span>
+        <span><time datetime="{{isoDate post.created_at}}" title="{{longDate post.created_at}}">{{timeAgo post.created_at}}</time></span>
       </div>
     </div>
 
     <div class="post-video-wrap">
-      <video src="{{mediaSrc post.videoFile}}" controls>
+      <video src="{{mediaSrc post.videoFile}}" controls preload="metadata">
         Your browser does not support the video tag.
       </video>
     </div>
@@ -25,14 +25,14 @@
     <div class="like-bar">
       {{#if post.hasLiked}}
       <form action="/posts/{{post.post_id}}/unlike" method="POST" style="margin:0;">
-        <button type="submit" class="btn-unlike">👎 Unlike</button>
+        <button type="submit" class="btn-unlike">Unlike</button>
       </form>
       {{else}}
       <form action="/posts/{{post.post_id}}/like" method="POST" style="margin:0;">
-        <button type="submit" class="btn-like">👍 Like</button>
+        <button type="submit" class="btn-like">Like</button>
       </form>
       {{/if}}
-      <span class="like-count">{{post.likeCount}} {{#if post.likeCount}}likes{{else}}like{{/if}}</span>
+      <span class="like-count">{{post.likeCount}} {{plural post.likeCount "like" "likes"}}</span>
     </div>
     {{else}}
     <p class="login-prompt"><a href="/users/login">Log in</a> to like this video.</p>
@@ -58,13 +58,12 @@
         {{#each post.comments}}
         <li class="comment-item">
           <div class="comment-author">{{this.username}}</div>
-          <div class="comment-date">{{this.created_at}}</div>
+          <div class="comment-date"><time datetime="{{isoDate this.created_at}}" title="{{longDate this.created_at}}">{{timeAgo this.created_at}}</time></div>
           <div class="comment-content">{{this.content}}</div>
         </li>
         {{else}}
         <li class="empty-state" style="padding:40px 0;">
-          <span class="empty-icon">💬</span>
-          <p>No comments yet. Be the first!</p>
+          <p>No comments yet.</p>
         </li>
         {{/each}}
       </ul>
@@ -73,9 +72,8 @@
     {{else}}
 
     <div class="empty-state">
-      <span class="empty-icon">🎬</span>
-      <p>No post selected. Browse videos from the home page.</p>
-      <a href="/">Go Home</a>
+      <p>That video could not be found.</p>
+      <a href="/">Back to the home page</a>
     </div>
 
     {{/if}}

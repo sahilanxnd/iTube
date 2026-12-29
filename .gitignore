@@ -1,0 +1,17 @@
+# dependencies — installed by npm, never committed
+node_modules/
+
+# environment files hold live credentials
+.env
+.env.local
+*.env
+
+# uploaded media belongs in blob storage, not in the repo.
+# the placeholder is part of the app, so it stays.
+csc317-code-sahilanxnd/application/public/videos/
+csc317-code-sahilanxnd/application/public/images/uploads/*
+!csc317-code-sahilanxnd/application/public/images/uploads/placeholder-thumbnail.png
+
+# os / editor noise
+.DS_Store
+Thumbs.db

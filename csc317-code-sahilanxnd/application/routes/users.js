@@ -4,9 +4,13 @@ const { doesUsernameExist, doesEmailExist, validatePassword, validateUsername, v
 const db = require('../conf/database');
 const bcrypt = require('bcryptjs');
 
+// 3 was far too low to be meaningful; 12 is the current sensible default.
+const BCRYPT_ROUNDS = 12;
+
 router.get('/registration', function (req, res, next) {
   res.render('registration', {
     title: 'Register',
+    navRegister: true,
     messages: req.flash(),
     js: ['registration.js']
   });
@@ -21,14 +25,15 @@ router.post('/registration',
   async function (req, res, next) {
     var { username, email, password } = req.body;
     try {
-      const hashedPassword = await bcrypt.hash(password, 3);
+      const hashedPassword = await bcrypt.hash(password, BCRYPT_ROUNDS);
       var [resultObject, _] = await db.query(`INSERT INTO user(username, email, password_hash) VALUES(?,?,?);`, [username, email, hashedPassword]);
       if (resultObject && resultObject.affectedRows) {
-        return res.redirect('/login');
+        req.flash('success', 'Account created. You can sign in now.');
+        return req.session.save(() => res.redirect('/users/login'));
       } else {
-        return req.session.save((err) => {
-          req.flash("error", `Account creation failed!`);
-          return res.redirect('/registration');
+        return req.session.save(() => {
+          req.flash("error", "Account creation failed.");
+          return res.redirect('/users/registration');
         });
       }
     } catch (err) { next(err); }
@@ -47,19 +52,22 @@ router.post('/login', async (req, res, next) => {
       }
     }
     req.flash('error', 'Invalid username or password.');
-    req.session.save(() => res.redirect('/login'));
+    req.session.save(() => res.redirect('/users/login'));
   } catch (err) { next(err); }
 });
 
 router.get('/login', (req, res) => {
-  res.render('login', { title: 'Login', messages: req.flash() });
+  res.render('login', { title: 'Login', navLogin: true, messages: req.flash() });
 });
 
-router.get('/logout', (req, res) => {
+/*
+ * POST, not GET: a GET logout can be triggered by any other site simply by
+ * embedding <img src=".../users/logout">.
+ */
+router.post('/logout', (req, res) => {
   req.session.destroy(err => {
-    if (err) { console.log(err); return res.redirect('/'); }
-    req.flash("success", "You have been logged out.");
-    res.redirect('/login');
+    if (err) { console.error(err); }
+    res.redirect('/');
   });
 });
 
@@ -69,12 +77,22 @@ router.get('/profile', async (req, res) => {
     return res.redirect('/users/login');
   }
   try {
-    const [posts] = await db.query(
-      `SELECT post_id, title FROM post WHERE user_id = ? ORDER BY created_at DESC`,
-      [req.session.user.id]
-    );
+    let posts;
+    try {
+      [posts] = await db.query(
+        `SELECT post_id, title, featured FROM post WHERE user_id = ? ORDER BY created_at DESC`,
+        [req.session.user.id]
+      );
+    } catch (err) {
+      // featured column not added yet
+      [posts] = await db.query(
+        `SELECT post_id, title FROM post WHERE user_id = ? ORDER BY created_at DESC`,
+        [req.session.user.id]
+      );
+    }
     res.render('profile', {
-      title: 'My Profile',   // ← BUG FIX: this line was missing
+      title: 'My Profile',
+      navProfile: true,
       user: req.session.user,
       posts,
       messages: req.flash()

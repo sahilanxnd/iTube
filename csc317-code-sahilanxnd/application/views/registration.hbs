@@ -5,7 +5,7 @@
     </header>
 
     {{#if messages.error}}
-    <div class="alert alert-danger">
+    <div class="alert alert-danger" role="alert">
       {{#each messages.error}}<p>{{this}}</p>{{/each}}
     </div>
     {{/if}}
@@ -18,16 +18,16 @@
 
     <form id="reg-form" action="/users/registration" method="POST" enctype="application/x-www-form-urlencoded">
       <label for="Username">Username</label>
-      <input type="text" name="username" id="Username" required placeholder="Choose a username">
+      <input type="text" name="username" autocomplete="username" id="Username" required placeholder="Choose a username">
 
       <label for="Email">Email</label>
-      <input type="email" name="email" id="Email" required placeholder="Your email address">
+      <input type="email" name="email" autocomplete="email" id="Email" required placeholder="Your email address">
 
       <label for="Password">Password</label>
-      <input type="password" name="password" id="Password" required placeholder="Create a password">
+      <input type="password" name="password" autocomplete="new-password" id="Password" required placeholder="Create a password">
 
       <label for="ConfirmPassword">Confirm Password</label>
-      <input type="password" name="cpassword" id="ConfirmPassword" required placeholder="Repeat your password">
+      <input type="password" name="cpassword" autocomplete="new-password" id="ConfirmPassword" required placeholder="Repeat your password">
 
       <div id="password-rules" style="display:none;"></div>
 
@@ -38,7 +38,7 @@
 
       <label>
         <input type="checkbox" required>
-        I agree to the <a href="https://accept.com" target="_blank">Terms of Service and Privacy Policy</a>
+        I agree to the <a href="/about#terms">terms and privacy notice</a>
       </label>
 
       <div class="form-buttons">
